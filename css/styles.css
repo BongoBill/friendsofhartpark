@@ -312,32 +312,36 @@ footer {
   display: none;
   position: fixed;
   z-index: 9999;
-  padding-top: 20px; /* Reduced padding to give the image more vertical room */
+  padding-top: 20px;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
   overflow: auto;
-  background-color: rgba(0,0,0,0.95); /* Marginally darker backdrop for better text contrast */
+  background-color: rgba(0, 0, 0, 0.65); /* 65% dark tint so index.html stays visible behind it */
+  backdrop-filter: blur(2px);            /* Subtle blur so the flyer pops cleanly off the page */
+  animation: backdropFade 0.5s ease-out forwards;
 }
 
 .lightbox-content {
   margin: auto;
   display: block;
-  max-width: 96%;   /* Expanded from 85% to fill almost the entire width */
-  max-height: 94vh; /* Expanded from 85vh to utilize almost the entire vertical screen */
-  object-fit: contain; /* Mandates the browser preserve Tim's map proportions perfectly */
-  box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+  max-width: 96%;
+  max-height: 94vh;
+  object-fit: contain;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75);
   border-radius: 4px;
-
-  /* The Animation Magic Hook */
-  animation: lightboxGrow 0.25s ease-out forwards;
+  animation: lightboxGrow 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Smooth Scale & Fade-in Animation Engine */
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 @keyframes lightboxGrow {
   from {
-    transform: scale(0.92);
+    transform: scale(0.82);
     opacity: 0;
   }
   to {
@@ -355,12 +359,13 @@ footer {
   font-weight: bold;
   cursor: pointer;
   transition: 0.2s;
-  z-index: 10000; /* Guarantees the "X" stays layered on top of the expanded map image */
+  z-index: 10000;
 }
 
 .lightbox-close:hover {
   color: var(--accent-gold);
 }
+
 /* Clean, Calmed-Down Event Date Layout */
 .event-date-line {
   display: flex;

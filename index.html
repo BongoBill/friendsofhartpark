@@ -6,6 +6,7 @@
   <title>Friends of Hart Park and Museum</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="shortcut icon" href="images/fohp.ico">
+  <script src="js/lightbox.js" defer></script>
 </head>
 <body>
 
@@ -49,7 +50,17 @@
       <h2 class="section-title">Upcoming Events & Tours</h2>
       <div class="events-grid">
 
-        <!-- Event 1:  Barnyard Light Tour -->
+        <!-- Event 1:  Hart Park Hike -->
+        <a href="events/20261205_hike.png" class="card-link" title="View event details">
+          <div class="event-card">
+            <img src="events/20261205_hike.png" alt="Hart Park Hike">
+            <h3>Hart Park Hike</h3>
+            <p class="event-date">Saturday, December 5, 10am</p>
+            <p>Join us for hike in Hart Park some our alpaca "guides!"</p>
+          </div>
+        </a>
+
+        <!-- Event 2:  Barnyard Light Tour -->
         <a target="_blank" href="https://visitsantaclarita.com/inspiration/seasonal-activities/winter-activities/barnyard-light-tour-at-william-s-hart-park/" class="card-link" title="View event details">
           <div class="event-card">
             <img src="events/BYLT2026.png" alt="Barnyard Light Tour Flyer">
@@ -139,41 +150,6 @@
   </footer>
 
 </div>
-
-<!-- The Lightbox Structure -->
-<div id="customLightbox" class="lightbox-modal" onclick="closeLightbox()">
-  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-  <img class="lightbox-content" id="lightboxTargetImg" alt="Enlarged Printable Flyer">
-</div>
-
-<!-- Smart JavaScript Engine to drive the Lightbox vs Navigation automatically -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const cardLinks = document.querySelectorAll('.card-link');
-
-  cardLinks.forEach(link => {
-    link.addEventListener('click', function(event) {
-      const targetUrl = this.getAttribute('href');
-
-      // If the link target ends in an image extension, intercept it for the lightbox!
-      if (targetUrl.match(/\.(jpeg|jpg|gif|png)$/i)) {
-        event.preventDefault();
-        openLightbox(targetUrl);
-      }
-      // Otherwise, the browser naturally follows the link to the .html page
-    });
-  });
-});
-
-function openLightbox(imgSrc) {
-  document.getElementById('lightboxTargetImg').src = imgSrc;
-  document.getElementById('customLightbox').style.display = "block";
-}
-
-function closeLightbox() {
-  document.getElementById('customLightbox').style.display = "none";
-}
-</script>
 
 </body>
 </html>
